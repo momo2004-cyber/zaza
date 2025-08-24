@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Simple</title>
+<style>
+body { font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; background:#f4f4f4; }
+.quiz-container { background:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2); text-align:center; width:400px; }
+#answers button { display:block; margin:10px auto; padding:10px 20px; border:none; border-radius:5px; background:#3498db; color:white; cursor:pointer; }
+#answers button:hover { background:#2980b9; }
+#next-btn { display:none; margin-top:15px; padding:10px 20px; border:none; border-radius:5px; background:#2ecc71; color:white; cursor:pointer; }
+#next-btn:hover { background:#27ae60; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+<h2 id="question">Question ici</h2>
+<div id="answers"></div>
+<button id="next-btn">Question suivante</button>
+<p id="score"></p>
+</div>
+
+<script>
+const questions = [
+    { question:"Capitale de la France ?", answers:[{text:"Paris", correct:true},{text:"Lyon", correct:false},{text:"Marseille", correct:false}] },
+    { question:"Combien de continents ?", answers:[{text:"5", correct:false},{text:"6", correct:false},{text:"7", correct:true}] },
+    { question:"Plus grande planète ?", answers:[{text:"Terre", correct:false},{text:"Jupiter", correct:true},{text:"Mars", correct:false}] }
+];
+
+let current=0, score=0;
+const questionEl=document.getElementById('question');
+const answersEl=document.getElementById('answers');
+const nextBtn=document.getElementById('next-btn');
+const scoreEl=document.getElementById('score');
+
+function showQuestion(){
+    answersEl.innerHTML="";
+    nextBtn.style.display="none";
+    questionEl.textContent=questions[current].question;
+    questions[current].answers.forEach(a=>{
+        const btn=document.createElement('button');
+        btn.textContent=a.text;
+        btn.onclick=()=>selectAnswer(a, btn);
+        answersEl.appendChild(btn);
+    });
+}
+
+function selectAnswer(answer, btn){
+    if(answer.correct) score++;
+    Array.from(answersEl.children).forEach(b=>b.disabled=true);
+    btn.style.backgroundColor=answer.correct?"#2ecc71":"#e74c3c";
+    nextBtn.style.display="block";
+}
+
+nextBtn.onclick=()=>{
+    current++;
+    if(current<questions.length) showQuestion();
+    else { questionEl.textContent=`Score: ${score} / ${questions.length}`; answersEl.innerHTML=""; nextBtn.style.display="none"; }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
